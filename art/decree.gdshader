@@ -1,0 +1,43 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, blend_add, depth_draw_never;
+uniform float clock;
+uniform float light;
+uniform vec3 tone=vec3(1.,.652,.174);
+float line(float d,float w){ return 1.-smoothstep(w,w+max(fwidth(d),.0015),abs(d)); }
+void fragment(){
+ vec2 p=UV*2.-1.;
+ float r=length(p);
+ float a=atan(p.y,p.x);
+ float t=clock;
+ float q=a+t*.42;
+ float b=a-t*.32;
+ float swirl=q*8.;
+ float outer=.879+.062*sin(swirl);
+ float z=.66*line(r-.977,.003)+line(r-.765,.0035)+.64*line(r-.725,.002);
+ z+=.5*line(r-.927,.0016)+.83*line(r-.338,.005)+.26*line(r-.66,.003);
+ z+=line(r-outer,.004)+.67*line(r-outer-.024*cos(swirl),.003);
+ vec2 cell=vec2((fract(q*1.27324)-.5)*.62,r-.87);
+ cell.x=abs(cell.x);
+ float curl=length(cell-vec2(.219,.002));
+ float theta=atan(cell.y-.002,cell.x-.219);
+ z+=line(curl-.045-.009*theta,.004);
+ float rays=pow(abs(sin(64.*b)),21.);
+ z+=rays*smoothstep(.94,.947,r)*(1.-smoothstep(.968,.973,r));
+ float sector=6.283185/24.;
+ float rot=mod(b,sector)-sector*.5;
+ vec2 s=vec2(rot*r,r-.57);
+ float rune=length(s);
+ float k=floor(b/sector);
+ float glyph=line(s.x-.011*sin(s.y*36.+k),.004)*line(s.y,.068);
+ glyph+=line(abs(s.y)-.029+.43*s.x*sin(k),.004)*line(s.x,.043);
+ glyph+=line(rune-.041,.003)*smoothstep(-.006,.021,s.y*cos(k)+s.x*sin(k));
+ z+=glyph*.92;
+ z+=line(r-.32-.093*cos(6.*q),.005)+.52*line(r-.32-.093*cos(6.*q)-.02,.002);
+ z+=.7*line(abs(sin(q*3.))*r,.003)*smoothstep(.13,.17,r)*(1.-smoothstep(.49,.53,r));
+ z+=line(r-.132,.009)+.54*line(r-.154,.003);
+ z+=.19*exp(-abs(.83-r)*12.)+.41*exp(-r*5.);
+ z+=.108*pow(abs(sin(a*9.+r*4.-t)+.3*cos(a*23.-t)),2.)*(1.-smoothstep(.61,1.,r));
+ float wave=pow(.5+.5*cos(a*7.+t*2.+r*12.),5.);
+ ALBEDO=tone*vec3(1.24,.91,.74)+vec3(.34,.19,.08)*min(1.,z)+vec3(.22,.16,.075)*wave;
+ ALPHA=min(1.,z)*light*(1.-smoothstep(.984,1.,r));
+}
