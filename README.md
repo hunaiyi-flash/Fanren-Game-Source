@@ -4,7 +4,7 @@
 
 这是一个非官方、非商用的同人动作游戏试玩工程。你可以自己跑起来玩，拆开看看一口飞剑如何出鞘再归位，或者把遇到的 Bug 修掉，给其他玩家送一个补丁。
 
-[制作手记](docs/MAKING_OF.md) · [反馈问题](https://github.com/2914888783-bit/Fanren-Game-Source/issues) · [参与修复](CONTRIBUTING.md) · [个人非商业使用许可](LICENSE.md)
+[制作手记](docs/MAKING_OF.md) · [反馈问题](https://github.com/hunaiyi-flash/Fanren-Game-Source/issues) · [参与修复](CONTRIBUTING.md) · [个人非商业使用许可](LICENSE.md)
 
 ## 先选一条路
 
@@ -22,7 +22,7 @@
 
 ```powershell
 # 用 ZIP 的玩家跳过这两行
-git clone https://github.com/2914888783-bit/Fanren-Game-Source.git
+git clone https://github.com/hunaiyi-flash/Fanren-Game-Source.git
 cd Fanren-Game-Source
 
 python -m venv .venv
